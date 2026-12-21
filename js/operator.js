@@ -10,6 +10,7 @@
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js-on');
+  window.A2_READY = true;
 
   /* ── scroll reveals ─────────────────────────────────────────────── */
   function reveals() {

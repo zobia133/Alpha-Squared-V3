@@ -264,6 +264,9 @@ h1, h2, h3, h4 {
   place-items: center;
   background: var(--bg);
 }
+/* Set by the inline <head> snippet on repeat page views, so the splash never
+   paints before main.js gets a chance to remove it. */
+.no-loader .loader { display: none; }
 
 .loader__row { display: flex; align-items: center; gap: 16px; }
 
@@ -358,6 +361,7 @@ h1, h2, h3, h4 {
   border-radius: 999px;
   font-size: .91rem;
   font-weight: 500;
+  white-space: nowrap;
   color: #2c4650;
   transition: color .25s, background .25s;
 }
@@ -3179,10 +3183,14 @@ h1, h2, h3, h4 {
 .chat[hidden] { display: none; }
 
 /* ── floating launcher ── */
+/* Lifted clear of the host's "Powered by Netlify" badge, which sits in the
+   same bottom-right corner and otherwise covers the button. */
+:root { --dock-lift: 64px; }
+
 .botdock {
   position: fixed;
   right: clamp(10px, 2.4vw, 26px);
-  bottom: clamp(10px, 2.4vw, 26px);
+  bottom: calc(clamp(10px, 2.4vw, 26px) + var(--dock-lift));
   z-index: 880;
   display: flex;
   align-items: center;
@@ -3305,11 +3313,11 @@ h1, h2, h3, h4 {
 .chat__panel {
   position: absolute;
   right: clamp(10px, 2.4vw, 26px);
-  bottom: clamp(10px, 2.4vw, 26px);
+  bottom: calc(clamp(10px, 2.4vw, 26px) + var(--dock-lift));
   display: flex;
   flex-direction: column;
   width: min(410px, calc(100vw - 20px));
-  height: min(640px, calc(100vh - 20px));
+  height: min(640px, calc(100vh - 20px - var(--dock-lift)));
   overflow: hidden;
   border: 1px solid var(--hair);
   border-radius: 22px;
@@ -3622,6 +3630,7 @@ h1, h2, h3, h4 {
     right: 0; bottom: 0;
     width: 100vw;
     height: 100dvh;
+    padding-bottom: var(--dock-lift);
     border-radius: 0;
     border: 0;
   }

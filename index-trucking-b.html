@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Driveaway Dispatch Software: Built for Vehicle Relocation | Alpha Squared</title>
 <meta name="description" content="Dispatch, driver apps and deep QuickBooks integration built for driveaway and vehicle relocation, where the truck is the freight. Running today with 350+ CDL drivers across 48 states and Canada." />
+<link rel="canonical" href="https://alphasquared2026.netlify.app/driveaway" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <meta name="theme-color" content="#101418" />
@@ -12,20 +13,29 @@
 <meta property="og:site_name" content="Alpha Squared" />
 <meta property="og:title" content="Driveaway Dispatch Software: Built for Vehicle Relocation | Alpha Squared" />
 <meta property="og:description" content="Dispatch, driver apps and deep QuickBooks integration built for driveaway and vehicle relocation, where the truck is the freight. Running today with 350+ CDL drivers across 48 states and Canada." />
-<meta property="og:url" content="https://alphasquaredv2.netlify.app/driveaway" />
-<meta property="og:image" content="https://alphasquaredv2.netlify.app/assets/og-image.jpg" />
+<meta property="og:url" content="https://alphasquared2026.netlify.app/driveaway" />
+<meta property="og:image" content="https://alphasquared2026.netlify.app/assets/og-share.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Driveaway Dispatch Software: Built for Vehicle Relocation | Alpha Squared" />
 <meta name="twitter:description" content="Dispatch, driver apps and deep QuickBooks integration built for driveaway and vehicle relocation, where the truck is the freight. Running today with 350+ CDL drivers across 48 states and Canada." />
-<meta name="twitter:image" content="https://alphasquaredv2.netlify.app/assets/og-image.jpg" />
+<meta name="twitter:image" content="https://alphasquared2026.netlify.app/assets/og-share.jpg" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/operator.css?v=20261028c" />
 <script src="js/analytics.js?v=20261028c" defer></script>
+<script>
+/* Anti-flicker: apply JS-only start states before first paint, skip the
+   splash on repeat views, and un-hide everything if the motion script fails. */
+(function (d) {
+  d.classList.add('js-on');
+  try { if (sessionStorage.getItem('a2-loader-seen') === '1') d.classList.add('no-loader'); } catch (e) {}
+  setTimeout(function () { if (!window.A2_READY) { d.classList.remove('js-on'); d.classList.add('no-loader'); } }, 5000);
+})(document.documentElement);
+</script>
 </head>
 
 <body>
@@ -528,7 +538,7 @@
         <h4>Proof</h4>
         <ul>
           <li><a href="#proof">Alliance Driveaway</a></li>
-          <li><a href="https://alphasquared.ca">Alpha Squared</a></li>
+          <li><a href="https://alphasquared2026.netlify.app">Alpha Squared</a></li>
           <li><a href="index.html">Our other work</a></li>
         </ul>
       </div>
@@ -547,6 +557,6 @@
   </div>
 </footer>
 
-<script src="js/operator.js?v=20261028c"></script>
+<script src="js/operator.js?v=20261111f"></script>
 </body>
 </html>

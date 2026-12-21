@@ -11,7 +11,10 @@
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasGSAP = typeof window.gsap !== 'undefined';
 
+  // js-on is normally already set by the inline <head> snippet (so hidden
+  // start-states apply before first paint); A2_READY tells its failsafe we ran.
   document.documentElement.classList.add('js-on');
+  window.A2_READY = true;
 
   /* ── shared easing ─────────────────────────────────────────────── */
   var EASE = 'power3.out';

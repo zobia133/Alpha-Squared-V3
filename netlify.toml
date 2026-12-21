@@ -39,6 +39,24 @@
   to = "/index-trucking-b.html"
   status = 200
 
+[[redirects]]
+  from = "/deploy.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/handoff.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/readme.md"
+  to = "/404"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

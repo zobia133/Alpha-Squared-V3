@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your full audit is on its way | Alpha Squared</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c1b33;font-family:Poppins,Arial,Helvetica,sans-serif;color:#1b2430;padding:20px;box-sizing:border-box}
+  .card{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:36px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  img{height:40px;margin-bottom:18px}
+  h1{font-size:26px;margin:0 0 12px;color:#0c1b33}
+  p{font-size:16px;line-height:1.6;margin:0 0 14px;color:#40525d}
+  a.btn{display:inline-block;margin-top:8px;background:#1c4eff;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px}
+  a.link{color:#1c4eff}
+  .err{display:none}
+  .is-err .ok{display:none}.is-err .err{display:block}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <img src="assets/logo-full.png" alt="Alpha Squared" />
+  <div class="ok">
+    <h1>Your full audit is on its way</h1>
+    <p>Thanks! Our team is preparing your full website audit. You'll get it by email within 24 hours.</p>
+    <p>Want to talk it through sooner?</p>
+    <a class="btn" href="https://cal.com/abdullahahmed-alphasquared/20min">Book a free 20-minute call</a>
+  </div>
+  <div class="err">
+    <h1>That link didn't work</h1>
+    <p>Please reply to our email or write to <a class="link" href="mailto:info@alphasquared.co">info@alphasquared.co</a> and we'll send your audit.</p>
+  </div>
+  <p style="margin-top:22px"><a class="link" href="/">Back to Alpha Squared</a></p>
+</div>
+<script>if (/[?&]e=1/.test(location.search)) document.getElementById('card').className = 'card is-err';</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 INDEX = "case-studies.html"
 SERVICES = "services.html"
-CSS = "css/style.css?v=20261028c"
+CSS = "css/style.css?v=20261211a"
 CSS_A2 = "css/theme-a2.css?v=20261028c"
 CSS_CASES = "css/cases.css?v=20261028c"
 
@@ -54,9 +54,14 @@ def src_for(filename):
 # shared chrome
 # ══════════════════════════════════════════════════════════════════════════
 
-def head(title, description, active):
+SITE = "https://alphasquared2026.netlify.app"
+SHARE_IMG = SITE + "/assets/og-share.jpg"
+
+
+def head(title, description, active, path):
+    url = "%s/%s" % (SITE, path)
     nav = []
-    for href, label in (("trucking.html", "Trucking &amp; Transport"),
+    for href, label in (("trucking.html", "Trucking"),
                         (SERVICES, "Services"),
                         (INDEX, "Case Studies"),
                         ("about.html", "About Us")):
@@ -68,15 +73,40 @@ def head(title, description, active):
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>%s</title>
-<meta name="description" content="%s" />
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s" />
+<link rel="canonical" href="%(url)s" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="theme-color" content="#101418" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Alpha Squared" />
+<meta property="og:title" content="%(title)s" />
+<meta property="og:description" content="%(desc)s" />
+<meta property="og:url" content="%(url)s" />
+<meta property="og:image" content="%(img)s" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="%(title)s" />
+<meta name="twitter:description" content="%(desc)s" />
+<meta name="twitter:image" content="%(img)s" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="%s" />
-<link rel="stylesheet" href="%s" />
-<link rel="stylesheet" href="%s" />
+<link rel="stylesheet" href="%(css)s" />
+<link rel="stylesheet" href="%(css_a2)s" />
+<link rel="stylesheet" href="%(css_cases)s" />
+<script>
+/* Anti-flicker: apply JS-only start states before first paint, skip the
+   splash on repeat views, and un-hide everything if the motion script fails. */
+(function (d) {
+  d.classList.add('js-on');
+  try { if (sessionStorage.getItem('a2-loader-seen') === '1') d.classList.add('no-loader'); } catch (e) {}
+  setTimeout(function () { if (!window.A2_READY) { d.classList.remove('js-on'); d.classList.add('no-loader'); } }, 5000);
+})(document.documentElement);
+</script>
 </head>
 
 <body class="is-loading">
@@ -96,7 +126,7 @@ def head(title, description, active):
     </a>
 
     <nav class="nav__links">
-%s
+%(nav)s
     </nav>
 
     <a href="#contact" class="btn nav__cta"><span>Contact</span></a>
@@ -108,7 +138,8 @@ def head(title, description, active):
 </header>
 
 <main>
-""" % (e(title), e(description), CSS, CSS_A2, CSS_CASES, "\n".join(nav))
+""" % {"title": e(title), "desc": e(description), "url": url, "img": SHARE_IMG,
+       "css": CSS, "css_a2": CSS_A2, "css_cases": CSS_CASES, "nav": "\n".join(nav)}
 
 
 FOOT = """
@@ -179,7 +210,7 @@ FOOT = """
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
-<script src="js/main.js?v=20261111"></script>
+<script src="js/main.js?v=20261111f"></script>
 <script src="js/cases.js?v=20261028c"></script>
 </body>
 </html>
@@ -287,7 +318,7 @@ def detail(p, prev, nxt):
     title = p["title"] or "%s, %s Case Study | Alpha Squared" % (p["name"], p["category"])
     desc = p["description"] or p["card"]
 
-    out = [head(title, desc, INDEX)]
+    out = [head(title, desc, INDEX, page_for(p["slug"]))]
 
     out.append("""
 <section class="hero hero--page">
@@ -397,7 +428,7 @@ def index():
         "Every Alpha Squared case study in one place: dispatch platforms, AI agents, "
         "marketplaces, clinical systems and more. %d projects, each with the problem, "
         "what we shipped and where it stands today." % len(PROJECTS),
-        INDEX)]
+        INDEX, INDEX)]
 
     out.append("""
 <section class="hero hero--page">
