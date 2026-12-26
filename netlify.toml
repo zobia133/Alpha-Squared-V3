@@ -57,6 +57,13 @@
   status = 404
   force = true
 
+# Team-only shortcut to the Service 2 dashboard (password protected, not linked in the menu).
+[[redirects]]
+  from = "/team"
+  to = "https://alphasquareda2-alphasquared-growth-agent.hf.space"
+  status = 302
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

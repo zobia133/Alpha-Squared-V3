@@ -673,7 +673,7 @@
           </ul>
           <div class="cal-embed" id="a2Cal"></div>
           <p class="contact__note"><span class="cal-alt">Calendar not loading?
-            <a href="https://cal.com/abdullahahmed-alphasquared/20min" target="_blank" rel="noopener">Open it in a new tab &#8599;</a>
+            <a href="https://api.givetech.co/widget/booking/THMUOGnJQO7prgLrKuET" target="_blank" rel="noopener">Open it in a new tab &#8599;</a>
             · </span><a href="about.html">Meet the team &#8599;</a></p>
         </div>
       </div>
@@ -734,32 +734,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+<!-- GHL booking calendar in the Let's talk section (bookings land in GoHighLevel,
+     where the growth agent sees them). Loads only when it's about to scroll into view. -->
 <script>
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  /* Cal.com is ~1MB, so it loads only when the booking card nears the viewport. */
   (function a2CalLazy() {
-    var go = function () {
-      Cal("init", { origin: "https://cal.com" });
-      Cal("inline", { elementOrSelector: "#a2Cal", calLink: "abdullahahmed-alphasquared/20min", layout: "month_view" });
-      Cal("ui", { styles: { branding: { brandColor: "#1c4eff" } }, hideEventTypeDetails: true, layout: "month_view" });
-      var ready = false;
-      var fail = function () {
-        if (ready) return;
-        ready = true;
-        el.innerHTML = '<div class="cal-fallback"><p>The booking calendar didn&#39;t load here.</p>' +
-          '<a class="btn" href="https://cal.com/abdullahahmed-alphasquared/20min" target="_blank" rel="noopener">' +
-          '<span>Book a 20-minute call <i class="ar">→</i></span></a></div>';
-        var alt = el.parentNode.querySelector(".cal-alt");
-        if (alt) alt.hidden = true;
-      };
-      Cal("on", { action: "linkReady", callback: function () { ready = true; } });
-      Cal("on", { action: "linkFailed", callback: fail });
-      var s = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
-      if (s) s.addEventListener("error", fail);
-      setTimeout(fail, 8000);
-    };
+    var URL = "https://api.givetech.co/widget/booking/THMUOGnJQO7prgLrKuET";
     var el = document.getElementById("a2Cal");
-    if (!el || !("IntersectionObserver" in window)) { go(); return; }
+    if (!el) return;
+    var go = function () {
+      el.innerHTML = '<iframe src="' + URL + '" title="Book a call" loading="lazy" ' +
+        'style="width:100%;min-height:720px;border:0;overflow:hidden;display:block" scrolling="no" ' +
+        'id="THMUOGnJQO7prgLrKuET_a2"></iframe>';
+      var s = document.createElement("script");
+      s.src = "https://api.givetech.co/js/form_embed.js"; s.async = true;
+      document.body.appendChild(s);
+      var alt = el.parentNode && el.parentNode.querySelector(".cal-alt");
+      if (alt) alt.hidden = false;
+    };
+    if (!("IntersectionObserver" in window)) { go(); return; }
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); }
     }, { rootMargin: "800px 0px" });
