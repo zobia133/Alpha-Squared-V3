@@ -90,7 +90,7 @@
     </p>
     <div class="cta-row" data-anim="fade" data-delay="0.65">
       <a href="#archive" class="btn"><span>Browse the work <i class="ar">&rarr;</i></span></a>
-      <a href="#contact" class="btn btn--ghost"><span>Book a 20-minute call <i class="ar">&rarr;</i></span></a>
+      <a href="#contact" class="btn btn--ghost"><span>Book a 30-minute call <i class="ar">&rarr;</i></span></a>
     </div>
   </div>
 
@@ -667,7 +667,7 @@
           </a>
 
           <ul class="contact__chips">
-            <li>20 minutes</li>
+            <li>30 minutes</li>
             <li>Google Meet</li>
             <li>No sales pitch</li>
           </ul>
@@ -734,20 +734,23 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
-<!-- GHL booking calendar in the Let's talk section (bookings land in GoHighLevel,
-     where the growth agent sees them). Loads only when it's about to scroll into view. -->
+<!-- GHL booking calendar in the Let's talk section (bookings land in GoHighLevel, where the
+     growth agent sees them). Tall box so the whole widget fits without side-scrolling; a
+     "Loading…" note shows until it appears. Loads when it's about to scroll into view. -->
 <script>
   (function a2CalLazy() {
     var URL = "https://api.givetech.co/widget/booking/THMUOGnJQO7prgLrKuET";
     var el = document.getElementById("a2Cal");
     if (!el) return;
     var go = function () {
-      el.innerHTML = '<iframe src="' + URL + '" title="Book a call" loading="lazy" ' +
-        'style="width:100%;min-height:720px;border:0;overflow:hidden;display:block" scrolling="no" ' +
+      el.style.height = "auto";
+      el.style.overflow = "hidden";
+      el.style.position = "relative";
+      el.innerHTML =
+        '<p style="position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#7a8594">Loading the calendar\u2026</p>' +
+        '<iframe src="' + URL + '" title="Book a call with Abdullah" ' +
+        'style="position:relative;width:100%;height:760px;border:0;display:block;background:transparent" ' +
         'id="THMUOGnJQO7prgLrKuET_a2"></iframe>';
-      var s = document.createElement("script");
-      s.src = "https://api.givetech.co/js/form_embed.js"; s.async = true;
-      document.body.appendChild(s);
       var alt = el.parentNode && el.parentNode.querySelector(".cal-alt");
       if (alt) alt.hidden = false;
     };
